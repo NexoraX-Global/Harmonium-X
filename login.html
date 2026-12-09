@@ -1,0 +1,461 @@
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+  #auth-gate-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: radial-gradient(circle at top right, #1e1b4b 0%, #09090b 55%, #000000 100%);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #fafafa;
+    overflow-y: auto;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+  }
+
+  #auth-gate-overlay.auth-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .auth-glow-orb {
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6366f1, #ec4899);
+    filter: blur(110px);
+    opacity: 0.25;
+    pointer-events: none;
+  }
+
+  .auth-card {
+    position: relative;
+    width: 100%;
+    max-width: 410px;
+    background: rgba(24, 24, 27, 0.78);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    padding: 32px 26px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    animation: authSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes authSlideUp {
+    from { opacity: 0; transform: translateY(22px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .auth-brand {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .auth-logo-badge {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 12px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
+  }
+
+  .auth-title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+  }
+
+  .auth-subtitle {
+    margin: 6px 0 0;
+    font-size: 13.5px;
+    color: #a1a1aa;
+  }
+
+  /* Google Button */
+  .btn-google-auth {
+    width: 100%;
+    height: 48px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: #ffffff;
+    color: #09090b;
+    font-size: 14.5px;
+    font-weight: 600;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .btn-google-auth:hover {
+    background: #f4f4f5;
+    box-shadow: 0 8px 20px rgba(255, 255, 255, 0.12);
+  }
+
+  .btn-google-auth:active {
+    transform: scale(0.98);
+  }
+
+  .auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+    color: #71717a;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .auth-divider::before,
+  .auth-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  /* Tabs */
+  .auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: rgba(9, 9, 11, 0.7);
+    padding: 4px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    margin-bottom: 18px;
+  }
+
+  .auth-tab-btn {
+    padding: 9px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: #a1a1aa;
+    font-size: 13.5px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .auth-tab-btn.active {
+    background: #27272a;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Inputs */
+  .auth-field {
+    margin-bottom: 14px;
+  }
+
+  .auth-label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #d4d4d8;
+    margin-bottom: 6px;
+  }
+
+  .auth-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .auth-input,
+  .auth-select {
+    width: 100%;
+    height: 46px;
+    padding: 0 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(9, 9, 11, 0.65);
+    color: #ffffff;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .auth-input:focus,
+  .auth-select:focus {
+    border-color: #818cf8;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+  }
+
+  .phone-row {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 8px;
+  }
+
+  .btn-eye {
+    position: absolute;
+    right: 12px;
+    background: none;
+    border: none;
+    color: #a1a1aa;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .btn-primary-auth {
+    width: 100%;
+    height: 48px;
+    margin-top: 6px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    color: #ffffff;
+    font-size: 14.5px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(99, 102, 241, 0.35);
+    transition: transform 0.15s ease, opacity 0.2s ease;
+  }
+
+  .btn-primary-auth:hover {
+    opacity: 0.94;
+  }
+
+  .btn-primary-auth:active {
+    transform: scale(0.98);
+  }
+
+  .btn-primary-auth:disabled,
+  .btn-google-auth:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .auth-links-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 14px;
+    font-size: 12.5px;
+    color: #a1a1aa;
+  }
+
+  .auth-link {
+    color: #818cf8;
+    font-weight: 600;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12.5px;
+  }
+
+  .auth-link:hover {
+    text-decoration: underline;
+  }
+
+  #auth-message {
+    display: none;
+    margin-top: 14px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  #auth-message.error {
+    display: block;
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    color: #fca5a5;
+  }
+
+  #auth-message.success {
+    display: block;
+    background: rgba(34, 197, 94, 0.15);
+    border: 1px solid rgba(34, 197, 94, 0.4);
+    color: #86efac;
+  }
+
+  .hidden-panel {
+    display: none !important;
+  }
+
+  /* Logged-in Floating Profile Pill */
+  #auth-user-pill {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    z-index: 99990;
+    display: none;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px 6px 6px;
+    border-radius: 999px;
+    background: rgba(24, 24, 27, 0.85);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #fff;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  }
+
+  #user-avatar {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6366f1, #ec4899);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 12px;
+    overflow: hidden;
+  }
+
+  #user-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  #user-display-name {
+    max-width: 120px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #e4e4e7;
+  }
+
+  #btn-logout {
+    border: none;
+    background: rgba(239, 68, 68, 0.2);
+    color: #fca5a5;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+</style>
+
+<!-- Full-Screen Login Gate -->
+<div id="auth-gate-overlay">
+  <div class="auth-glow-orb"></div>
+
+  <div class="auth-card">
+    <div class="auth-brand">
+      <div class="auth-logo-badge">🎹</div>
+      <h1 class="auth-title">Welcome to Harmonium Studio</h1>
+      <p class="auth-subtitle">Aage badhne ke liye apna account sign in karein</p>
+    </div>
+
+    <!-- Continue with Google -->
+    <button type="button" id="btn-google-login" class="btn-google-auth">
+      <svg width="19" height="19" viewBox="0 0 48 48">
+        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+        <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+      </svg>
+      <span>Continue with Google</span>
+    </button>
+
+    <div class="auth-divider">ya phir</div>
+
+    <!-- Switch Tabs: Email vs Phone -->
+    <div class="auth-tabs">
+      <button type="button" id="tab-email" class="auth-tab-btn active">Continue with Email</button>
+      <button type="button" id="tab-phone" class="auth-tab-btn">Phone Number</button>
+    </div>
+
+    <!-- EMAIL PANEL -->
+    <div id="panel-email">
+      <form id="email-form">
+        <div class="auth-field">
+          <label class="auth-label" for="auth-email">Email Address</label>
+          <input type="email" id="auth-email" class="auth-input" placeholder="aapka@gmail.com" required />
+        </div>
+
+        <div class="auth-field">
+          <label class="auth-label" for="auth-password">Password</label>
+          <div class="auth-input-wrap">
+            <input type="password" id="auth-password" class="auth-input" placeholder="Kam se kam 6 characters" minlength="6" required />
+            <button type="button" id="toggle-password" class="btn-eye">Show</button>
+          </div>
+        </div>
+
+        <button type="submit" id="btn-email-submit" class="btn-primary-auth">Sign In with Email</button>
+      </form>
+
+      <div class="auth-links-row">
+        <button type="button" id="btn-forgot-password" class="auth-link">Forgot password?</button>
+        <span>
+          <span id="email-mode-text">Naya account?</span>
+          <button type="button" id="btn-toggle-email-mode" class="auth-link">Sign Up</button>
+        </span>
+      </div>
+    </div>
+
+    <!-- PHONE OTP PANEL -->
+    <div id="panel-phone" class="hidden-panel">
+      <div id="phone-step-1">
+        <div class="auth-field">
+          <label class="auth-label" for="auth-phone">Mobile Number</label>
+          <div class="phone-row">
+            <select id="country-code" class="auth-select">
+              <option value="+91" selected>🇮🇳 +91</option>
+              <option value="+1">🇺🇸 +1</option>
+              <option value="+44">🇬🇧 +44</option>
+              <option value="+971">🇦🇪 +971</option>
+            </select>
+            <input type="tel" id="auth-phone" class="auth-input" placeholder="9876543210" maxlength="15" />
+          </div>
+        </div>
+        <div id="recaptcha-container"></div>
+        <button type="button" id="btn-send-otp" class="btn-primary-auth">Send OTP</button>
+      </div>
+
+      <div id="phone-step-2" class="hidden-panel">
+        <div class="auth-field">
+          <label class="auth-label" for="auth-otp">6-Digit OTP Daalein</label>
+          <input type="number" id="auth-otp" class="auth-input" placeholder="123456" maxlength="6" />
+        </div>
+        <button type="button" id="btn-verify-otp" class="btn-primary-auth">Verify & Continue</button>
+        <div class="auth-links-row">
+          <button type="button" id="btn-change-phone" class="auth-link">← Number badlein</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Status / Error Message -->
+    <div id="auth-message"></div>
+  </div>
+</div>
+
+<!-- Logged-in Mini Profile Chip -->
+<div id="auth-user-pill">
+  <div id="user-avatar">U</div>
+  <span id="user-display-name">User</span>
+  <button type="button" id="btn-logout">Logout</button>
+</div>

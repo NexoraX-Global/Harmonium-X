@@ -1,0 +1,3151 @@
+/* ==========================================================================
+   PALITANA & KOLKATA CONCERT HARMONIUM STUDIO — MASTER STYLESHEET (style.css)
+   Hyper-Realistic Skeuomorphic 3D Burmese Teak, Brass, Velvet & Ivory UI
+   Hardware-Accelerated Mobile Landscape Workstation (100% Zero-Cut Fit)
+   ========================================================================== */
+
+:root {
+  /* Burmese Teak & Rosewood Palette */
+  --teak-darkest: #140802;
+  --teak-deep: #241005;
+  --teak-mid: #3e1c0a;
+  --teak-warm: #5c280e;
+  --teak-highlight: #803a15;
+  --teak-border: #2a1205;
+
+  /* Vintage Polished & Aged Brass Palette */
+  --brass-dark: #5e4312;
+  --brass-mid: #9c7323;
+  --brass-bright: #d9aa43;
+  --brass-specular: #fff1b8;
+  --brass-gradient: linear-gradient(135deg, #6e5016 0%, #c79838 28%, #fff0b3 50%, #b58629 72%, #593e0e 100%);
+  --brass-rod-gradient: linear-gradient(90deg, #3b2a0a 0%, #c99c3e 40%, #fff2ba 55%, #755315 100%);
+  --brass-plate-bg: linear-gradient(180deg, #332208 0%, #1c1204 100%);
+
+  /* Crimson Soundboard Velvet & Felt */
+  --velvet-deep: #3b040c;
+  --velvet-crimson: #6e0a19;
+  --velvet-bright: #9c1428;
+
+  /* Ivory & Ebony Key Materials */
+  --ivory-top: #fcf9f0;
+  --ivory-mid: #f2ebd9;
+  --ivory-aged: #e0d5bc;
+  --ivory-front: #cbbca0;
+  --ebony-top: #262423;
+  --ebony-mid: #141312;
+  --ebony-deep: #070606;
+
+  /* LED & Telemetry Accents */
+  --led-off: #2c1e16;
+  --led-green: #2dff7a;
+  --led-amber: #ffba26;
+  --led-red: #ff334b;
+  --scope-glow: #3bff9d;
+
+  /* Dynamic Key Sizing — Mathematically Locked so All 37 Keys Fit 100% Without Overflow */
+  --white-key-width: calc(100% / 22);
+  --black-key-width: 2.64%;
+  --white-key-height: 100%;
+  --black-key-height: 58%;
+
+  /* Typography */
+  --font-display: 'Georgia', 'Times New Roman', serif;
+  --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'Courier New', Courier, monospace;
+}
+
+/* ==========================================================================
+   1. GLOBAL RESET, TOUCH LOCK & MOBILE VIEWPORT ENFORCEMENT
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+html, body {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--teak-darkest);
+  font-family: var(--font-ui);
+  color: #f7ebd4;
+  touch-action: none;
+  overscroll-behavior: none;
+}
+
+button, input, select {
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  outline: none;
+}
+
+input[type="text"] {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+button {
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   2. PORTRAIT ORIENTATION BLOCKER DISABLED & ZERO-CUT AUTO-LANDSCAPE ENFORCER
+   ========================================================================== */
+#orientation-overlay {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Center-Locked Automatic Landscape View when phone is held vertically (Portrait) */
+@media screen and (orientation: portrait) {
+  #harmonium-workstation,
+  #audio-unlock-banner,
+  .studio-modal-backdrop {
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    width: 100vh !important;
+    width: 100dvh !important;
+    height: 100vw !important;
+    height: 100dvw !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform-origin: center center !important;
+    transform: translate(-50%, -50%) rotate(90deg) !important;
+  }
+}
+
+.orientation-card,
+.unlock-plaque {
+  position: relative;
+  max-width: 500px;
+  width: 92%;
+  padding: 20px 24px;
+  background:
+    linear-gradient(180deg, rgba(62, 28, 10, 0.96) 0%, rgba(28, 12, 4, 0.98) 100%);
+  border: 3px solid var(--brass-mid);
+  border-radius: 12px;
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.85),
+    inset 0 0 0 2px rgba(255, 241, 184, 0.25),
+    inset 0 8px 24px rgba(0, 0, 0, 0.65);
+  text-align: center;
+}
+
+.phone-rotate-icon {
+  margin: 0 auto 14px;
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.phone-outline {
+  width: 36px;
+  height: 60px;
+  border: 3px solid var(--brass-bright);
+  border-radius: 8px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: rotatePhoneAnim 2.4s ease-in-out infinite;
+}
+
+.phone-notch {
+  position: absolute;
+  top: 4px;
+  width: 14px;
+  height: 3px;
+  background: var(--brass-bright);
+  border-radius: 2px;
+}
+
+.phone-screen-arrows {
+  font-size: 20px;
+  color: var(--brass-specular);
+}
+
+@keyframes rotatePhoneAnim {
+  0%, 20% { transform: rotate(0deg); }
+  55%, 80% { transform: rotate(-90deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.orientation-card h2,
+.unlock-plaque h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 2.2vmax, 1.45rem);
+  letter-spacing: 1.5px;
+  color: var(--brass-specular);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
+  margin-bottom: 8px;
+}
+
+.orientation-card p,
+.unlock-plaque .plaque-desc {
+  font-size: clamp(0.74rem, 1.6vmax, 0.88rem);
+  line-height: 1.4;
+  color: #e6d3b3;
+  margin-bottom: 10px;
+}
+
+.orientation-sub {
+  font-size: 0.76rem !important;
+  color: var(--brass-bright) !important;
+  margin-bottom: 14px !important;
+}
+
+/* First-Tap Audio Unlock Overlay */
+.audio-unlock-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 8000;
+  background: radial-gradient(circle at center, rgba(36, 16, 5, 0.84) 0%, rgba(12, 5, 1, 0.96) 100%);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+.plaque-maker {
+  font-size: 0.62rem;
+  letter-spacing: 2px;
+  color: var(--brass-bright);
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.plaque-screw {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--brass-gradient);
+  border: 1px solid #2b1a04;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.6), 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.plaque-screw::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 1px;
+  right: 1px;
+  height: 1.5px;
+  background: #3b2406;
+  transform: rotate(35deg);
+}
+
+.plaque-screw.tl { top: 10px; left: 10px; }
+.plaque-screw.tr { top: 10px; right: 10px; }
+.plaque-screw.bl { bottom: 10px; left: 10px; }
+.plaque-screw.br { bottom: 10px; right: 10px; }
+
+/* Reusable Brass CTA Button */
+.brass-cta-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 16px;
+  background: var(--brass-gradient);
+  color: #1f1102;
+  font-weight: 800;
+  font-size: 0.76rem;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  border-radius: 6px;
+  border: 1px solid #fff2ba;
+  box-shadow:
+    0 5px 15px rgba(0, 0, 0, 0.7),
+    inset 0 1px 2px rgba(255, 255, 255, 0.85),
+    inset 0 -2px 4px rgba(94, 67, 18, 0.8);
+  transition: transform 0.1s ease, filter 0.15s ease;
+  text-decoration: none;
+}
+
+.brass-cta-btn.large {
+  padding: 11px 20px;
+  font-size: clamp(0.72rem, 1.7vmax, 0.88rem);
+  margin-top: 6px;
+}
+
+.brass-cta-btn.compact-cta {
+  padding: 5px 11px;
+  font-size: 0.62rem;
+  gap: 5px;
+}
+
+.brass-cta-btn.secondary {
+  background: linear-gradient(135deg, #3b2610 0%, #613f19 50%, #2b1a09 100%);
+  color: var(--brass-specular);
+  border-color: var(--brass-mid);
+}
+
+.brass-cta-btn.disabled,
+.brass-cta-btn:disabled {
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.brass-cta-btn:active {
+  transform: translateY(2px) scale(0.985);
+  filter: brightness(0.92);
+}
+
+.btn-rivet {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #3b2606;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.5);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   3. WORKSTATION MASTER FLEX LAYOUT (100% SAFE FIT FOR BROWSER & APP)
+   ========================================================================== */
+#harmonium-workstation {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse at 50% 20%, #4d220c 0%, #1c0b03 75%, #0f0501 100%);
+  border: 2px solid #301507;
+  box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.95);
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   4. TOP VINTAGE BRASS HUD, OSCILLOSCOPE & RECORDER BAR (100% ZERO-CUT LOCK)
+   ========================================================================== */
+#studio-hud-bar {
+  height: 42px;
+  min-height: 42px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.5px;
+  padding: 2px 4px;
+  background:
+    linear-gradient(180deg, #2d1406 0%, #180a02 55%, #110601 100%);
+  border-bottom: 2px solid var(--brass-mid);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(255, 235, 168, 0.25);
+  z-index: 30;
+  overflow: hidden;
+}
+
+.hud-module {
+  display: flex;
+  align-items: center;
+  gap: 2.5px;
+  height: 34px;
+  padding: 2px 3.5px;
+  background: rgba(12, 5, 1, 0.65);
+  border: 1px solid rgba(199, 152, 56, 0.35);
+  border-radius: 5px;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.85);
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+/* Module 1: Maker Emblem */
+.hud-brand {
+  flex-shrink: 0;
+}
+
+.brass-emblem {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.emblem-om {
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: var(--brass-gradient);
+  color: #1f0d02;
+  font-weight: 900;
+  font-size: 0.78rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
+  flex-shrink: 0;
+}
+
+.emblem-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.emblem-title {
+  font-family: var(--font-display);
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: var(--brass-specular);
+  white-space: nowrap;
+}
+
+.emblem-sub {
+  font-size: 0.43rem;
+  color: var(--brass-bright);
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+
+/* Module 2: Analog PSI Air Reservoir Gauge */
+.hud-pressure-gauge {
+  flex-shrink: 1;
+  min-width: 74px;
+}
+
+.gauge-dial {
+  position: relative;
+  width: 30px;
+  height: 20px;
+  border-radius: 18px 18px 3px 3px;
+  background: radial-gradient(circle at 50% 90%, #fdf5dc 0%, #cfb682 75%, #876930 100%);
+  border: 1.5px solid var(--brass-mid);
+  overflow: hidden;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.6);
+  flex-shrink: 0;
+}
+
+.gauge-scale {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  font-size: 0.32rem;
+  font-weight: 800;
+  color: #291604;
+}
+
+.gauge-scale .tick {
+  position: absolute;
+}
+.gauge-scale .tick.low { bottom: 1px; left: 2px; color: #9c1428; }
+.gauge-scale .tick.mid { top: 1px; left: 50%; transform: translateX(-50%); }
+.gauge-scale .tick.high { bottom: 1px; right: 2px; color: #195e2a; }
+
+.gauge-needle {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  width: 1.5px;
+  height: 13px;
+  background: #b8111f;
+  transform-origin: bottom center;
+  transform: translateX(-50%) rotate(-75deg);
+  transition: transform 0.05s linear;
+  will-change: transform;
+}
+
+.gauge-cap {
+  position: absolute;
+  bottom: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #2b1704;
+  border: 1px solid var(--brass-bright);
+}
+
+.gauge-readout {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1;
+  min-width: 38px;
+}
+
+.hud-label {
+  font-size: 0.39rem;
+  letter-spacing: 0.25px;
+  color: #bfa57a;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pressure-bar-track {
+  width: 100%;
+  height: 4px;
+  background: #140802;
+  border-radius: 2px;
+  border: 1px solid rgba(217, 170, 67, 0.35);
+  overflow: hidden;
+}
+
+.pressure-bar-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #ff3b30 0%, #ffcc00 45%, #2dff7a 100%);
+  transition: width 0.05s linear;
+  will-change: width;
+}
+
+.hud-value {
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  font-weight: 700;
+  color: var(--brass-specular);
+  white-space: nowrap;
+}
+
+/* Module 3: Telemetry & Live Oscilloscope Canvas */
+.hud-telemetry {
+  flex: 1 1 auto;
+  justify-content: space-between;
+  min-width: 92px;
+  max-width: 230px;
+}
+
+.telemetry-notes {
+  display: flex;
+  gap: 3px;
+  min-width: 0;
+}
+
+.note-box {
+  display: flex;
+  flex-direction: column;
+  width: 43px;
+  min-width: 39px;
+  overflow: hidden;
+}
+
+.swara-display {
+  font-size: 0.58rem;
+  font-weight: 800;
+  color: var(--brass-specular);
+  text-shadow: 0 0 8px rgba(255, 200, 80, 0.5);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.freq-display {
+  font-family: var(--font-mono);
+  font-size: 0.51rem;
+  font-weight: 700;
+  color: var(--scope-glow);
+  white-space: nowrap;
+}
+
+.oscilloscope-frame {
+  position: relative;
+  width: 44px;
+  min-width: 24px;
+  height: 25px;
+  background: #05120a;
+  border: 1px solid #2b5c3f;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.9);
+  flex-shrink: 1;
+}
+
+#hud-oscilloscope {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.scope-grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(59, 255, 157, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 255, 157, 0.12) 1px, transparent 1px);
+  background-size: 10px 7px;
+  pointer-events: none;
+}
+
+/* Module 4: Tanpura & Tabla Accompaniment */
+.hud-accompaniment {
+  flex-shrink: 0;
+}
+
+.accomp-group {
+  display: flex;
+  gap: 2px;
+}
+
+.brass-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5px;
+  padding: 3px 4.5px;
+  background: linear-gradient(180deg, #3a200d 0%, #1f1005 100%);
+  border: 1px solid var(--brass-mid);
+  border-radius: 4px;
+  font-size: 0.48rem;
+  font-weight: 700;
+  letter-spacing: 0.15px;
+  color: #f0dec0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+  transition: all 0.12s ease;
+  white-space: nowrap;
+}
+
+.brass-pill-btn[aria-pressed="true"],
+.brass-pill-btn.active {
+  background: linear-gradient(180deg, #593512 0%, #331c07 100%);
+  border-color: var(--brass-specular);
+  color: var(--brass-specular);
+  box-shadow: 0 0 8px rgba(217, 170, 67, 0.45);
+}
+
+.led-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--led-off);
+  border: 1px solid rgba(0, 0, 0, 0.8);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.9);
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+  flex-shrink: 0;
+}
+
+.brass-pill-btn[aria-pressed="true"] .led-dot,
+.pump-mode-btn[aria-pressed="true"] .led-dot,
+.vocal-mic-btn[aria-pressed="true"] .led-dot,
+.led-dot.active {
+  background: var(--led-green);
+  box-shadow: 0 0 8px var(--led-green), inset 0 0 2px #ffffff;
+}
+
+.tempo-spinner {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: #0d0501;
+  padding: 1px 2px;
+  border-radius: 4px;
+  border: 1px solid rgba(156, 115, 35, 0.4);
+}
+
+.micro-brass-btn {
+  padding: 2px 4.5px;
+  background: var(--brass-gradient);
+  color: #1c0d02;
+  font-weight: 800;
+  font-size: 0.56rem;
+  border-radius: 3px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+  white-space: nowrap;
+}
+
+.micro-brass-btn.danger {
+  background: linear-gradient(180deg, #8a1527 0%, #4d0812 100%);
+  color: #ffffff;
+}
+
+.micro-brass-btn:active {
+  transform: scale(0.94);
+}
+
+.bpm-readout {
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  font-weight: 700;
+  color: var(--brass-specular);
+  padding: 0 2px;
+  white-space: nowrap;
+}
+
+.bpm-readout small {
+  font-size: 0.4rem;
+  color: var(--brass-bright);
+}
+
+/* Module 5: Live Dual-Stream Studio Recorder (Harmonium + Singing Mic) */
+.hud-recorder {
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.recorder-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 4.5px;
+  border-radius: 4px;
+  font-size: 0.48rem;
+  font-weight: 800;
+  background: #2b1408;
+  border: 1px solid var(--brass-mid);
+  color: #f5e6cc;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.recorder-btn:disabled,
+.recorder-btn.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.recorder-btn.vocal-mic-btn[aria-pressed="true"] {
+  background: linear-gradient(180deg, #1b4d2e 0%, #0e2918 100%);
+  border-color: var(--led-green);
+  color: #ffffff;
+  box-shadow: 0 0 8px rgba(45, 255, 122, 0.4);
+}
+
+.recorder-btn.rec-arm[aria-pressed="true"] {
+  background: #5e0814;
+  border-color: var(--led-red);
+  color: #ffffff;
+  animation: recPulse 1.1s infinite ease-in-out;
+}
+
+.rec-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--led-red);
+  box-shadow: 0 0 6px var(--led-red);
+  flex-shrink: 0;
+}
+
+@keyframes recPulse {
+  0%, 100% { box-shadow: 0 0 4px rgba(255, 51, 75, 0.4); }
+  50% { box-shadow: 0 0 14px rgba(255, 51, 75, 0.95); }
+}
+
+.rec-timer {
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  font-weight: 700;
+  color: var(--led-amber);
+  min-width: 26px;
+  text-align: center;
+}
+
+/* Module 6: Studio Hub, Academy, Settings & Fullscreen Buttons (Always 100% Visible) */
+.hud-actions {
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.hud-icon-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 27px;
+  background: linear-gradient(180deg, #3d200b 0%, #1c0d03 100%);
+  border: 1px solid var(--brass-mid);
+  border-radius: 4px;
+  color: var(--brass-specular);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.65);
+  transition: transform 0.1s ease, border-color 0.15s ease;
+  flex-shrink: 0;
+}
+
+.hud-icon-btn.studio-hub-btn {
+  background: var(--brass-gradient);
+  color: #1a0b02;
+  border-color: #fff2ba;
+  box-shadow: 0 0 8px rgba(217, 170, 67, 0.5);
+}
+
+.hud-icon-btn.studio-hub-btn .icon-caption {
+  color: #1a0b02;
+  font-weight: 900;
+}
+
+.hud-icon-btn:active {
+  transform: translateY(1px) scale(0.95);
+  border-color: var(--brass-specular);
+}
+
+.icon-glyph {
+  font-size: 0.66rem;
+  line-height: 1;
+  font-weight: 800;
+}
+
+.icon-caption {
+  font-size: 0.31rem;
+  letter-spacing: 0px;
+  color: #d9c398;
+  margin-top: 1px;
+}
+
+/* ==========================================================================
+   5. ACTIVE RAGA / ALANKAR TUTOR GUIDANCE BANNER
+   ========================================================================== */
+.tutor-strip {
+  height: 26px;
+  min-height: 26px;
+  width: 100%;
+  background: linear-gradient(90deg, #2b0f04 0%, #4a1c08 50%, #2b0f04 100%);
+  border-bottom: 1px solid var(--brass-bright);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+  font-size: 0.64rem;
+  z-index: 25;
+}
+
+.tutor-strip-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tutor-badge {
+  background: var(--brass-gradient);
+  color: #1a0b02;
+  font-weight: 900;
+  font-size: 0.5rem;
+  padding: 2px 5px;
+  border-radius: 3px;
+  letter-spacing: 0.4px;
+}
+
+.tutor-formula {
+  font-family: var(--font-mono);
+  color: var(--brass-specular);
+  font-size: 0.6rem;
+}
+
+.tutor-strip-steps {
+  background: rgba(0, 0, 0, 0.55);
+  padding: 2px 8px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 241, 184, 0.35);
+}
+
+.tutor-prompt strong {
+  color: var(--led-green);
+  font-size: 0.68rem;
+}
+
+.tutor-strip-controls {
+  display: flex;
+  gap: 4px;
+}
+
+.tutor-btn.danger {
+  background: linear-gradient(180deg, #8a1527 0%, #4d0812 100%);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   6. MAIN INSTRUMENT STAGE (LEFT BELLOWS + RIGHT CABINET)
+   ========================================================================== */
+#instrument-stage {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: row;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ==========================================================================
+   7. LEFT COLUMN: REAL-TIME BELLOWS FLUID PHYSICS ASSEMBLY
+   ========================================================================== */
+#bellows-assembly {
+  width: 118px;
+  min-width: 110px;
+  max-width: 136px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 5px;
+  background:
+    linear-gradient(90deg, #1b0b03 0%, #2f1407 50%, #1a0a02 100%);
+  border-right: 3px solid #0e0501;
+  box-shadow:
+    inset -3px 0 8px rgba(0, 0, 0, 0.85),
+    4px 0 14px rgba(0, 0, 0, 0.75);
+  position: relative;
+  z-index: 15;
+  flex-shrink: 0;
+}
+
+.teak-frame-corner {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: var(--brass-gradient);
+  pointer-events: none;
+  z-index: 2;
+}
+.teak-frame-corner.tl { top: 0; left: 0; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.teak-frame-corner.tr { top: 0; right: 0; clip-path: polygon(0 0, 100% 0, 100% 100%); }
+.teak-frame-corner.bl { bottom: 0; left: 0; clip-path: polygon(0 0, 100% 100%, 0 100%); }
+.teak-frame-corner.br { bottom: 0; right: 0; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+
+.bellows-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 2px 3px;
+  background: var(--brass-plate-bg);
+  border: 1px solid var(--brass-mid);
+  border-radius: 4px;
+  text-align: center;
+}
+
+.brass-plate-title {
+  font-size: 0.52rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: var(--brass-specular);
+}
+
+.mode-tag {
+  font-size: 0.46rem;
+  font-family: var(--font-mono);
+  color: var(--led-amber);
+  font-weight: 700;
+}
+
+/* Interactive 3D Pleated Leather Bellows Chamber */
+.bellows-chamber {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: 3px 0;
+  background:
+    radial-gradient(circle at center, #2b060c 0%, #120204 100%);
+  border: 2px solid #3d1b0a;
+  border-radius: 6px;
+  box-shadow:
+    inset 0 0 20px rgba(0, 0, 0, 0.95),
+    0 2px 6px rgba(0, 0, 0, 0.8);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  cursor: grab;
+  perspective: 600px;
+}
+
+.bellows-chamber:active {
+  cursor: grabbing;
+}
+
+.bellows-folds-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  padding: 3px 3px 36px 3px;
+  transform-origin: top center;
+  transition: transform 0.04s linear;
+  will-change: transform;
+}
+
+.leather-fold {
+  flex: 1;
+  margin: 1px 0;
+  background:
+    linear-gradient(180deg, #4f0b16 0%, #240308 48%, #6e1120 52%, #1c0206 100%);
+  border-left: 2px solid #c99c3e;
+  border-right: 2px solid #c99c3e;
+  border-radius: 3px;
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.85),
+    inset 0 1px 2px rgba(255, 255, 255, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotateX(12deg);
+  transition: transform 0.05s linear, margin 0.05s linear;
+}
+
+.cardboard-rib {
+  width: 88%;
+  height: 1.5px;
+  background: linear-gradient(90deg, rgba(217, 170, 67, 0.2), rgba(255, 241, 184, 0.65), rgba(217, 170, 67, 0.2));
+}
+
+/* Draggable Wooden & Brass Bellows Paddle Handle */
+.bellows-wooden-paddle {
+  position: absolute;
+  bottom: 3px;
+  left: 3px;
+  right: 3px;
+  height: 31px;
+  background:
+    linear-gradient(180deg, #6e3112 0%, #3d1a08 55%, #240e04 100%);
+  border: 1.5px solid var(--brass-bright);
+  border-radius: 5px;
+  box-shadow:
+    0 -4px 12px rgba(0, 0, 0, 0.85),
+    0 4px 10px rgba(0, 0, 0, 0.9),
+    inset 0 1px 2px rgba(255, 230, 170, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  will-change: transform;
+}
+
+.brass-grip-plate {
+  width: 94%;
+  height: 19px;
+  background: var(--brass-gradient);
+  border-radius: 3px;
+  border: 1px solid #382405;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8);
+}
+
+.grip-engraving {
+  font-size: 0.4rem;
+  font-weight: 900;
+  color: #1f0e02;
+  letter-spacing: 0.3px;
+  text-align: center;
+}
+
+/* 4 Ways to Pump Mode Selector Buttons */
+.bellows-input-selectors {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5px;
+}
+
+.pump-mode-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3.5px 5px;
+  background: linear-gradient(180deg, #331809 0%, #190b03 100%);
+  border: 1px solid rgba(199, 152, 56, 0.55);
+  border-radius: 4px;
+  font-size: 0.52rem;
+  font-weight: 800;
+  color: #ecd7b4;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.65);
+}
+
+.pump-mode-btn[aria-pressed="true"] {
+  background: linear-gradient(180deg, #542a0e 0%, #2b1305 100%);
+  border-color: var(--brass-specular);
+  color: var(--brass-specular);
+}
+
+/* ==========================================================================
+   8. RIGHT COLUMN: BURMESE TEAK CABINET, 7 BRASS STOPS & KEYBOARD
+   ========================================================================== */
+#harmonium-cabinet {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    linear-gradient(180deg, #381808 0%, #210d04 35%, #140802 100%);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Top Control Deck: Velvet Grills + 7 Pull Stops + Scale Changer + Coupler */
+#cabinet-control-panel {
+  height: 68px;
+  min-height: 64px;
+  width: 100%;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 3px 5px;
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.14) 0px, rgba(0, 0, 0, 0.14) 2px, transparent 2px, transparent 9px),
+    linear-gradient(180deg, #4f230d 0%, #2c1206 50%, #1c0b03 100%);
+  border-bottom: 2px solid #120601;
+  box-shadow:
+    inset 0 2px 5px rgba(255, 200, 130, 0.18),
+    0 5px 14px rgba(0, 0, 0, 0.85);
+  z-index: 12;
+  transition: height 0.2s ease, min-height 0.2s ease, padding 0.2s ease, opacity 0.18s ease;
+}
+
+/* Concert Big-Keys Mode (Collapses Top Stops Panel for Maximum Key Height) */
+body.big-keys-mode #cabinet-control-panel {
+  height: 0px !important;
+  min-height: 0px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  border-bottom-width: 0 !important;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Crimson Velvet Sound Grills */
+.velvet-sound-grill {
+  width: 22px;
+  min-width: 16px;
+  background:
+    radial-gradient(circle at center, var(--velvet-bright) 0%, var(--velvet-crimson) 60%, var(--velvet-deep) 100%);
+  border: 1.5px solid var(--brass-mid);
+  border-radius: 5px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.9);
+  flex-shrink: 1;
+}
+
+.grill-lattice {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, transparent 35%, #1f0c04 38%, #3d1a09 55%, transparent 60%);
+  background-size: 10px 10px;
+  opacity: 0.85;
+}
+
+/* Pull-Stop Banks */
+.stops-bank {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2px 5px;
+  background:
+    linear-gradient(180deg, rgba(20, 8, 2, 0.75) 0%, rgba(10, 4, 1, 0.9) 100%);
+  border: 1px solid rgba(217, 170, 67, 0.45);
+  border-radius: 6px;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.9);
+  flex-shrink: 0;
+}
+
+.bank-label {
+  font-size: 0.42rem;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  color: var(--brass-bright);
+  text-align: center;
+  border-bottom: 1px solid rgba(217, 170, 67, 0.2);
+  padding-bottom: 1px;
+  white-space: nowrap;
+}
+
+.stops-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex: 1;
+}
+
+/* 3D Mechanical Pull-Stop Knobs */
+.pull-stop-unit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 400px;
+}
+
+.brass-stop-knob {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.brass-stop-knob.small-knob {
+  width: 33px;
+  height: 33px;
+}
+
+/* Exposed Brass Rod Behind Knob when Pulled */
+.knob-rod {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 9px;
+  height: 14px;
+  background: var(--brass-rod-gradient);
+  border-radius: 2px;
+  transform: translate(-50%, -50%) scaleY(0.2);
+  opacity: 0;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.9);
+  z-index: 1;
+}
+
+/* Circular Brass Face with Ivory Center Insert */
+.knob-face {
+  position: relative;
+  z-index: 2;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, #ffffff 0%, #f5ebd6 42%, #cbb793 65%, #8c6520 68%, #ffd97d 82%, #52380a 100%);
+  border: 2px solid #3b2607;
+  box-shadow:
+    0 3px 6px rgba(0, 0, 0, 0.85),
+    inset 0 1px 2px rgba(255, 255, 255, 0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease;
+}
+
+.brass-stop-knob.small-knob .knob-face {
+  width: 30px;
+  height: 30px;
+}
+
+.knob-ring {
+  position: absolute;
+  inset: 2.5px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(140, 101, 32, 0.65);
+  pointer-events: none;
+}
+
+.knob-title {
+  font-family: var(--font-display);
+  font-size: 0.42rem;
+  font-weight: 900;
+  color: #1f0e02;
+  letter-spacing: 0.1px;
+  line-height: 1.05;
+}
+
+.knob-sub {
+  font-size: 0.36rem;
+  font-weight: 800;
+  color: #6e1120;
+  line-height: 1;
+}
+
+/* PULLED STOP STATE (3D Pop-Out + Drop Shadow + Glowing Rim) */
+.brass-stop-knob.pulled .knob-rod,
+.brass-stop-knob[aria-pressed="true"] .knob-rod {
+  transform: translate(-50%, -95%) scaleY(1);
+  opacity: 1;
+}
+
+.brass-stop-knob.pulled .knob-face,
+.brass-stop-knob[aria-pressed="true"] .knob-face {
+  transform: translateY(3px) scale(1.08);
+  border-color: var(--brass-specular);
+  box-shadow:
+    0 7px 12px rgba(0, 0, 0, 0.95),
+    0 0 9px rgba(255, 215, 100, 0.55),
+    inset 0 1px 3px rgba(255, 255, 255, 1);
+}
+
+/* Center Mechanics: Scale Changer & Octave Coupler */
+.center-mechanics-module {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 5px;
+  background: rgba(14, 5, 1, 0.8);
+  border: 1px solid rgba(217, 170, 67, 0.45);
+  border-radius: 6px;
+  flex: 1 1 auto;
+  justify-content: space-around;
+  min-width: 135px;
+}
+
+.scale-changer-housing {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+  min-width: 90px;
+  max-width: 155px;
+  gap: 2px;
+}
+
+.scale-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.44rem;
+  color: #d6be94;
+  white-space: nowrap;
+  gap: 3px;
+}
+
+.scale-header strong {
+  color: var(--brass-specular);
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+}
+
+.scale-notches {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.scale-step-btn {
+  width: 18px;
+  height: 18px;
+  background: var(--brass-gradient);
+  color: #1f0d02;
+  font-weight: 900;
+  font-size: 0.66rem;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+#slider-scale-changer {
+  flex: 1;
+  min-width: 40px;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  background: #0d0501;
+  border: 1px solid var(--brass-mid);
+  border-radius: 3px;
+}
+
+#slider-scale-changer::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 18px;
+  background: var(--brass-gradient);
+  border: 1px solid #fff3bd;
+  border-radius: 3px;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.9);
+}
+
+/* Mechanical Coupler Switch */
+.coupler-housing {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.brass-lever-switch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 4px;
+  background: #1b0a03;
+  border: 1px solid var(--brass-mid);
+  border-radius: 5px;
+}
+
+.lever-slot {
+  width: 30px;
+  height: 13px;
+  background: #080301;
+  border: 1px solid #593e0e;
+  border-radius: 7px;
+  position: relative;
+  padding: 1.5px;
+}
+
+.lever-shaft {
+  display: block;
+  width: 13px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--brass-gradient);
+  transition: transform 0.16s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+.brass-lever-switch[aria-pressed="true"] .lever-shaft,
+.brass-lever-switch.active .lever-shaft {
+  transform: translateX(12px);
+}
+
+.brass-lever-switch[aria-pressed="true"] {
+  border-color: var(--brass-specular);
+  box-shadow: 0 0 8px rgba(217, 170, 67, 0.35);
+}
+
+.lever-caption {
+  font-size: 0.42rem;
+  font-weight: 800;
+  color: var(--brass-specular);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   9. OCTAVE NAVIGATION, QUICK RAGA GUIDE & KAN-SWAR / MEEND PITCH RIBBON
+   ========================================================================== */
+#expression-ribbon-bar {
+  height: 26px;
+  min-height: 26px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 2px 5px;
+  background: linear-gradient(180deg, #240f05 0%, #140802 100%);
+  border-bottom: 2px solid #0a0301;
+  z-index: 11;
+  overflow: hidden;
+}
+
+.keyboard-nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.saptak-jump-btn {
+  padding: 2px 4.5px;
+  font-size: 0.45rem;
+  font-weight: 800;
+  letter-spacing: 0.15px;
+  border-radius: 3px;
+  background: #2b1306;
+  border: 1px solid rgba(199, 152, 56, 0.4);
+  color: #d9c398;
+  white-space: nowrap;
+}
+
+.saptak-jump-btn.active {
+  background: var(--brass-gradient);
+  color: #1a0b02;
+  border-color: var(--brass-specular);
+}
+
+.saptak-jump-btn.lock-btn.locked {
+  background: linear-gradient(180deg, #1b4d2e 0%, #0e2918 100%);
+  border-color: var(--led-green);
+  color: #d4ffe4;
+}
+
+.saptak-jump-btn.deck-toggle-btn[aria-pressed="true"] {
+  background: var(--brass-gradient);
+  color: #1a0b02;
+  border-color: #ffffff;
+}
+
+.saptak-jump-btn.studio-ribbon-cta {
+  background: var(--brass-gradient);
+  color: #1a0b02;
+  border-color: #fff2ba;
+  box-shadow: 0 0 6px rgba(217, 170, 67, 0.45);
+}
+
+/* Quick Raga Scale Guide Selector */
+.raga-quick-select {
+  padding: 1px 4px;
+  height: 19px;
+  font-size: 0.45rem;
+  font-weight: 800;
+  letter-spacing: 0.15px;
+  border-radius: 3px;
+  background: #1c0b03;
+  border: 1px solid var(--brass-bright);
+  color: var(--brass-specular);
+  cursor: pointer;
+}
+
+/* Microtonal Pitch-Bend Touch Strip */
+.meend-ribbon {
+  flex: 1;
+  min-width: 75px;
+  height: 19px;
+  position: relative;
+  background:
+    linear-gradient(90deg, #3b0812 0%, #1c0c04 45%, #3d2a0d 50%, #1c0c04 55%, #3b0812 100%);
+  border: 1px solid var(--brass-mid);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.9);
+  cursor: ew-resize;
+}
+
+.meend-center-notch {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: var(--brass-specular);
+  transform: translateX(-50%);
+}
+
+.meend-cursor {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 50%;
+  width: 14px;
+  border-radius: 7px;
+  background: var(--brass-gradient);
+  border: 1px solid #ffffff;
+  transform: translateX(-50%);
+  box-shadow: 0 0 8px var(--brass-bright);
+  pointer-events: none;
+  transition: left 0.04s linear;
+}
+
+.meend-caption {
+  font-size: 0.42rem;
+  font-weight: 800;
+  letter-spacing: 0.25px;
+  color: rgba(255, 241, 184, 0.85);
+  pointer-events: none;
+  z-index: 2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 4px;
+}
+
+/* ==========================================================================
+   10. 37-KEY 3-OCTAVE SKEUOMORPHIC KEYBOARD (100% EXACT MATHEMATICAL FIT)
+   ========================================================================== */
+.keyboard-scroll-wrapper {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  position: relative;
+  overflow-x: auto;
+  overflow-y: hidden;
+  background: #0d0501;
+  perspective: 1200px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.keyboard-scroll-wrapper.fit-all-keys {
+  overflow-x: hidden;
+}
+
+.keyboard-scroll-wrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.keyboard-scroll-wrapper.scroll-locked {
+  overflow-x: hidden;
+}
+
+/* Authentic Crimson Felt Strip Running Along Key Tops */
+.crimson-felt-strip {
+  position: sticky;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 6px;
+  background: linear-gradient(180deg, #4a040d 0%, #8f0d20 50%, #3d030b 100%);
+  border-bottom: 1px solid #240105;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.85);
+  z-index: 8;
+}
+
+.keys-bed {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  width: 100%;
+  height: calc(100% - 6px);
+  padding: 0 2px 6px 2px;
+  transform-style: preserve-3d;
+}
+
+/* Base Key Structure */
+.key {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transform-origin: top center;
+  transition: transform 0.045s ease-out, box-shadow 0.045s ease-out;
+  will-change: transform;
+  cursor: pointer;
+}
+
+/* WHITE KEYS (SAFED / IVORY SWARAS) — All 22 White Keys Share 100% Equally */
+.white-key {
+  flex: 1 1 0%;
+  width: var(--white-key-width);
+  min-width: 0;
+  height: var(--white-key-height);
+  margin: 0 0.5px;
+  background:
+    linear-gradient(180deg, var(--ivory-top) 0%, var(--ivory-mid) 68%, var(--ivory-aged) 93%, #c9b99b 100%);
+  border-left: 1px solid rgba(255, 255, 255, 0.85);
+  border-right: 1px solid #8c7b60;
+  border-bottom: 1px solid #594b36;
+  border-radius: 0 0 5px 5px;
+  box-shadow:
+    0 6px 0 var(--ivory-front),
+    0 8px 10px rgba(0, 0, 0, 0.85),
+    inset 0 -3px 6px rgba(158, 138, 104, 0.45);
+  z-index: 2;
+  color: #261405;
+}
+
+/* Tonic 'Sa' Keys Subtle Golden Ivory Tint */
+.white-key.tonic-sa {
+  background:
+    linear-gradient(180deg, #fffdf6 0%, #faefd2 68%, #ebd5a7 93%, #cfb37c 100%);
+}
+
+.white-key .key-top-surface {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 5px;
+  gap: 1px;
+  position: relative;
+  overflow: hidden;
+}
+
+.white-key .key-front-bevel {
+  height: 8px;
+  width: 100%;
+  background: linear-gradient(180deg, #dfd2b8 0%, #b3a182 100%);
+  border-radius: 0 0 4px 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.65);
+  flex-shrink: 0;
+}
+
+/* BLACK KEYS (KALI / EBONY SWARAS) — Zero Net Flex Width so They Center 100% Over Cracks */
+.black-key {
+  flex: 0 0 var(--black-key-width);
+  width: var(--black-key-width);
+  min-width: 0;
+  height: var(--black-key-height);
+  margin-left: calc(var(--black-key-width) * -0.5);
+  margin-right: calc(var(--black-key-width) * -0.5);
+  background:
+    linear-gradient(180deg, #383533 0%, var(--ebony-top) 12%, var(--ebony-mid) 78%, var(--ebony-deep) 100%);
+  border-left: 1px solid rgba(255, 255, 255, 0.22);
+  border-right: 1px solid #050505;
+  border-bottom: 2px solid #000000;
+  border-radius: 0 0 4px 4px;
+  box-shadow:
+    0 5px 0 #0a0908,
+    2px 8px 12px rgba(0, 0, 0, 0.9),
+    inset 0 1px 2px rgba(255, 255, 255, 0.25);
+  z-index: 5;
+  color: var(--brass-specular);
+}
+
+.black-key .key-top-surface {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 4px;
+  gap: 1px;
+  position: relative;
+  overflow: hidden;
+}
+
+.black-key .key-front-bevel {
+  height: 7px;
+  width: 100%;
+  background: linear-gradient(180deg, #2e2b29 0%, #0d0c0b 100%);
+  border-radius: 0 0 3px 3px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  flex-shrink: 0;
+}
+
+/* ACTIVE / DEPRESSED KEY STATES (Direct Finger Press + Mechanical Coupler) */
+.white-key.active,
+.white-key.coupled-active {
+  transform: rotateX(-5.5deg) translateY(4px);
+  background:
+    linear-gradient(180deg, #f2e8d5 0%, #e3d3b6 75%, #c9b48f 100%);
+  box-shadow:
+    0 2px 0 #a8987d,
+    0 3px 6px rgba(0, 0, 0, 0.75),
+    inset 0 4px 10px rgba(0, 0, 0, 0.28);
+}
+
+.black-key.active,
+.black-key.coupled-active {
+  transform: rotateX(-6.5deg) translateY(4px);
+  background:
+    linear-gradient(180deg, #1f1d1c 0%, #0d0c0c 85%, #000000 100%);
+  box-shadow:
+    0 2px 0 #050505,
+    1px 4px 7px rgba(0, 0, 0, 0.85),
+    inset 0 3px 8px rgba(0, 0, 0, 0.7);
+}
+
+/* Coupled Octave Visual Indicator */
+.key.coupled-active::after {
+  content: 'JOD';
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.32rem;
+  font-weight: 900;
+  padding: 1px 2px;
+  border-radius: 2px;
+  background: var(--brass-gradient);
+  color: #1c0c02;
+  z-index: 9;
+}
+
+/* Key Notation Typography & Saptak Tags (No Cut-off or M... Truncation) */
+.saptak-tag {
+  position: absolute;
+  top: 3px;
+  font-size: 0.27rem;
+  font-weight: 900;
+  letter-spacing: 0px;
+  padding: 1px 1px;
+  border-radius: 2px;
+  background: rgba(92, 40, 14, 0.16);
+  color: #5c280e;
+  white-space: nowrap;
+}
+
+.label-sargam {
+  font-size: clamp(0.58rem, 1.15vmax, 0.76rem);
+  font-weight: 800;
+  line-height: 1.05;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.black-key .label-sargam {
+  font-size: clamp(0.48rem, 0.95vmax, 0.62rem);
+  color: var(--brass-specular);
+}
+
+.label-western {
+  font-family: var(--font-mono);
+  font-size: clamp(0.4rem, 0.8vmax, 0.48rem);
+  font-weight: 700;
+  opacity: 0.82;
+  white-space: nowrap;
+}
+
+/* Dynamic Label Modes (Controlled by Pro Settings Modal) */
+body.label-mode-sargam .label-western {
+  display: none;
+}
+body.label-mode-western .label-sargam {
+  display: none;
+}
+body.label-mode-blank .label-sargam,
+body.label-mode-blank .label-western,
+body.label-mode-blank .saptak-tag {
+  display: none;
+}
+
+/* ==========================================================================
+   11. RAGA ACADEMY TUTOR & QUICK RAGA GUIDE KEY-HIGHLIGHT LED INDICATORS
+   ========================================================================== */
+.tutor-led {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: transparent;
+  margin-bottom: 1px;
+  transition: all 0.15s ease;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+/* Allowed Swara in Selected Raga */
+.key.raga-allowed .tutor-led {
+  background: var(--brass-bright);
+  border: 1px solid #fff3bd;
+  box-shadow: 0 0 8px var(--brass-bright);
+}
+
+.white-key.raga-allowed {
+  box-shadow:
+    0 6px 0 var(--ivory-front),
+    0 8px 10px rgba(0, 0, 0, 0.85),
+    inset 0 -4px 10px rgba(217, 170, 67, 0.42);
+}
+
+.black-key.raga-allowed {
+  border-bottom-color: var(--brass-bright);
+}
+
+/* Forbidden (Varjit) Swara Dimming when Raga Guide is Active */
+body.raga-guide-active .key:not(.raga-allowed) {
+  filter: brightness(0.72);
+}
+
+/* Target Next Swara to Press in Interactive Tutor */
+.key.tutor-next-target .tutor-led {
+  width: 9px;
+  height: 9px;
+  background: var(--led-green);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 14px var(--led-green), 0 0 24px var(--led-green);
+  animation: targetKeyPulse 0.85s infinite alternate;
+}
+
+.white-key.tutor-next-target {
+  background: linear-gradient(180deg, #e8fff0 0%, #b8ffd0 70%, #82f0a9 100%);
+}
+
+.black-key.tutor-next-target {
+  background: linear-gradient(180deg, #1b5e37 0%, #0f3820 80%, #071f11 100%);
+}
+
+@keyframes targetKeyPulse {
+  0% { transform: scale(0.92); }
+  100% { transform: scale(1.22); }
+}
+
+/* ==========================================================================
+   12. BOTTOM CARVED TEAK BASEBOARD MOLDING
+   ========================================================================== */
+.teak-baseboard {
+  height: 16px;
+  min-height: 16px;
+  width: 100%;
+  background:
+    linear-gradient(180deg, #3d1b0a 0%, #210d04 60%, #120601 100%);
+  border-top: 1.5px solid var(--brass-mid);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+  z-index: 12;
+  flex-shrink: 0;
+}
+
+.maker-serial-plate {
+  font-size: 0.44rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--brass-bright);
+  text-align: center;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brass-corner-bracket {
+  width: 18px;
+  height: 5px;
+  background: var(--brass-gradient);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   13. PRO-SETTINGS & RAGA ACADEMY MODAL WINDOWS (FULL LANDSCAPE STUDIO FIT)
+   ========================================================================== */
+.studio-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  background: rgba(10, 4, 1, 0.84);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+}
+
+.studio-modal-window {
+  width: 98%;
+  max-width: 940px;
+  height: 94%;
+  max-height: 94%;
+  display: flex;
+  flex-direction: column;
+  background:
+    linear-gradient(180deg, #2d1407 0%, #190b03 100%);
+  border: 2px solid var(--brass-bright);
+  border-radius: 10px;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.95),
+    inset 0 0 0 1px rgba(255, 241, 184, 0.2);
+  overflow: hidden;
+}
+
+.modal-brass-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  background:
+    linear-gradient(90deg, #1f0d04 0%, #421d09 50%, #1f0d04 100%);
+  border-bottom: 2px solid var(--brass-mid);
+  flex-shrink: 0;
+}
+
+.modal-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.modal-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--brass-gradient);
+  color: #1f0d02;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 0.8rem;
+}
+
+.modal-brass-header h2 {
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  letter-spacing: 0.7px;
+  color: var(--brass-specular);
+}
+
+.modal-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.modal-close-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #4a0e17;
+  border: 1px solid var(--brass-bright);
+  color: #ffffff;
+  font-size: 1.05rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 8px 10px;
+  touch-action: pan-y;
+}
+
+/* Settings Modal Locked 3-Column Horizontal Grid so it NEVER stacks into a narrow strip */
+.settings-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.settings-card {
+  background: rgba(12, 5, 1, 0.65);
+  border: 1px solid rgba(199, 152, 56, 0.45);
+  border-radius: 8px;
+  padding: 7px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.settings-card legend {
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  font-weight: 800;
+  color: var(--brass-specular);
+  padding: 0 4px;
+  letter-spacing: 0.3px;
+}
+
+.setting-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.setting-label-wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+}
+
+.setting-row label {
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: #ead6b3;
+}
+
+.setting-row output {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: var(--brass-bright);
+  white-space: nowrap;
+}
+
+.brass-select {
+  width: 100%;
+  padding: 4px 6px;
+  background: #140802;
+  border: 1px solid var(--brass-mid);
+  border-radius: 4px;
+  color: var(--brass-specular);
+  font-size: 0.62rem;
+  font-weight: 600;
+}
+
+.brass-select.compact-select {
+  width: auto;
+  padding: 3px 6px;
+  font-size: 0.58rem;
+}
+
+.setting-row input[type="range"] {
+  width: 100%;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 5px;
+  background: #0d0501;
+  border: 1px solid rgba(199, 152, 56, 0.5);
+  border-radius: 3px;
+}
+
+.setting-row input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--brass-gradient);
+  border: 1px solid #ffffff;
+  cursor: pointer;
+}
+
+.preset-pills {
+  display: flex;
+  gap: 3px;
+  margin-top: 2px;
+}
+
+.pitch-preset-btn {
+  flex: 1;
+  padding: 3px 2px;
+  font-size: 0.52rem;
+  font-weight: 700;
+  background: #241005;
+  border: 1px solid rgba(199, 152, 56, 0.4);
+  border-radius: 4px;
+  color: #d6be94;
+  white-space: nowrap;
+}
+
+.pitch-preset-btn.active {
+  background: var(--brass-gradient);
+  color: #1c0c02;
+  font-weight: 800;
+}
+
+.sensor-calibrate-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  background: #120702;
+  padding: 4px 6px;
+  border-radius: 4px;
+  border: 1px solid rgba(199, 152, 56, 0.3);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+}
+
+.setting-hint {
+  font-size: 0.54rem;
+  color: #bfa57a;
+  line-height: 1.2;
+}
+
+/* ==========================================================================
+   14. HELP & RAGA LEARNING ACADEMY MODAL TABS & TUTOR CARDS
+   ========================================================================== */
+.academy-tabs {
+  display: flex;
+  background: #140802;
+  border-bottom: 1px solid var(--brass-mid);
+  padding: 0 8px;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.academy-tab-btn,
+.studio-page-tab-btn {
+  padding: 6px 10px;
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: #c7ad82;
+  border-bottom: 3px solid transparent;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.academy-tab-btn.active,
+.studio-page-tab-btn.active {
+  color: var(--brass-specular);
+  border-bottom-color: var(--brass-bright);
+  background: rgba(217, 170, 67, 0.14);
+}
+
+.tour-diagram-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.tour-card {
+  background: rgba(14, 6, 2, 0.75);
+  border: 1px solid rgba(199, 152, 56, 0.4);
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tour-badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 2px 6px;
+  background: var(--brass-gradient);
+  color: #1c0c02;
+  font-size: 0.5rem;
+  font-weight: 900;
+  border-radius: 3px;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+}
+
+.tour-card h3 {
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  color: var(--brass-specular);
+}
+
+.tour-card p,
+.tour-card li {
+  font-size: 0.64rem;
+  line-height: 1.38;
+  color: #e6d4b8;
+}
+
+.tour-card ul {
+  padding-left: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Tab 2: Raga & Alankar Split Selector View (Always 2-Column Side-by-Side) */
+.tutor-selector-layout {
+  display: grid;
+  grid-template-columns: 215px 1fr;
+  gap: 8px;
+  height: 100%;
+  min-height: 200px;
+}
+
+.lesson-library-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 100%;
+  overflow-y: auto;
+  padding-right: 4px;
+  touch-action: pan-y;
+}
+
+.library-group-heading {
+  font-size: 0.56rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--brass-bright);
+  margin: 4px 0 2px;
+}
+
+.lesson-item-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 5px 7px;
+  background: #1a0b03;
+  border: 1px solid rgba(199, 152, 56, 0.35);
+  border-radius: 5px;
+  text-align: left;
+  transition: all 0.12s ease;
+}
+
+.lesson-item-btn strong {
+  font-size: 0.64rem;
+  color: #f7ebd4;
+}
+
+.lesson-item-btn span {
+  font-size: 0.52rem;
+  color: #bfa57a;
+  font-family: var(--font-mono);
+}
+
+.lesson-item-btn.active {
+  background: linear-gradient(90deg, #4a210b 0%, #261004 100%);
+  border-color: var(--brass-specular);
+  box-shadow: 0 0 10px rgba(217, 170, 67, 0.3);
+}
+
+.lesson-detail-card {
+  background: rgba(12, 5, 1, 0.8);
+  border: 1px solid var(--brass-mid);
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.lesson-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.lesson-header-row h3 {
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  color: var(--brass-specular);
+  margin-top: 2px;
+}
+
+.mood-pill {
+  padding: 2px 6px;
+  background: rgba(217, 170, 67, 0.18);
+  border: 1px solid var(--brass-mid);
+  border-radius: 10px;
+  font-size: 0.54rem;
+  color: var(--brass-specular);
+  white-space: nowrap;
+}
+
+.lesson-desc {
+  font-size: 0.66rem;
+  line-height: 1.35;
+  color: #e8d7bc;
+}
+
+.raga-grammar-box {
+  background: #0d0501;
+  border: 1px solid rgba(199, 152, 56, 0.4);
+  border-radius: 6px;
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.grammar-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 0.62rem;
+}
+
+.grammar-label {
+  min-width: 115px;
+  font-weight: 800;
+  color: var(--brass-bright);
+  font-size: 0.55rem;
+}
+
+.grammar-row code {
+  font-family: var(--font-mono);
+  color: var(--scope-glow);
+  font-size: 0.64rem;
+}
+
+.lesson-action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ==========================================================================
+   15. 6-IN-1 PRO CONCERT STUDIO PAGES (100% ZERO-CUT FULL-SCREEN FIT)
+   ========================================================================== */
+.studio-pages-window {
+  width: 99%;
+  max-width: 980px;
+  height: 96%;
+  max-height: 96%;
+}
+
+.studio-page-tabs {
+  justify-content: space-between;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.studio-page-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.studio-pages-body {
+  flex: 1;
+  min-height: 0;
+  padding: 6px 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.studio-page-panel {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow: hidden;
+}
+
+.spage-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 4px 8px;
+  background: rgba(12, 5, 1, 0.78);
+  border: 1px solid rgba(199, 152, 56, 0.4);
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.spage-control-group {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+/* PAGE 1: FALLING-NOTES SONG TILES GAME ARENA */
+.game-scoreboard {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.score-pill {
+  padding: 2px 7px;
+  background: #140802;
+  border: 1px solid var(--brass-mid);
+  border-radius: 10px;
+  font-size: 0.56rem;
+  font-weight: 700;
+  color: #ead6b3;
+  white-space: nowrap;
+}
+
+.score-pill strong {
+  color: var(--led-green);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+}
+
+.falling-game-arena {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #080301;
+  border: 1.5px solid var(--brass-mid);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+#falling-notes-canvas {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: block;
+  background:
+    radial-gradient(ellipse at 50% 95%, rgba(92, 40, 14, 0.35) 0%, #070301 75%);
+}
+
+.game-hit-line {
+  height: 18px;
+  min-height: 18px;
+  width: 100%;
+  background: linear-gradient(90deg, #2b1204 0%, #704b10 50%, #2b1204 100%);
+  border-top: 1px solid var(--brass-specular);
+  border-bottom: 1px solid var(--brass-mid);
+  font-size: 0.48rem;
+  font-weight: 900;
+  letter-spacing: 0.6px;
+  color: var(--brass-specular);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.game-swara-pads {
+  height: 44px;
+  min-height: 40px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+  gap: 2px;
+  padding: 3px;
+  background: #160903;
+  flex-shrink: 0;
+}
+
+.game-pad-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #fcf9f0 0%, #dfd2b8 100%);
+  color: #241005;
+  border: 1px solid var(--brass-mid);
+  border-radius: 4px;
+  font-size: 0.68rem;
+  font-weight: 900;
+  box-shadow: 0 2px 0 #8c7b60;
+  transition: transform 0.06s ease, background 0.08s ease;
+}
+
+.game-pad-btn[data-midi="61"],
+.game-pad-btn[data-midi="63"],
+.game-pad-btn[data-midi="66"],
+.game-pad-btn[data-midi="68"],
+.game-pad-btn[data-midi="70"] {
+  background: linear-gradient(180deg, #33302e 0%, #141312 100%);
+  color: var(--brass-specular);
+  box-shadow: 0 2px 0 #050505;
+}
+
+.game-pad-btn small {
+  font-family: var(--font-mono);
+  font-size: 0.42rem;
+  opacity: 0.8;
+}
+
+.game-pad-btn:active,
+.game-pad-btn.pad-hit {
+  transform: translateY(2px) scale(0.96);
+  background: var(--brass-gradient) !important;
+  color: #140802 !important;
+  box-shadow: 0 0 12px var(--led-green);
+}
+
+/* PAGE 2: LIVE SINGING SUR-METER & RIYAZ PITCH GRAPH */
+.sur-meter-layout {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 245px 1fr;
+  gap: 8px;
+}
+
+.sur-readout-card,
+.sur-graph-card {
+  background: rgba(12, 5, 1, 0.78);
+  border: 1px solid rgba(199, 152, 56, 0.45);
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 0;
+}
+
+.sur-card-top,
+.sur-graph-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.sur-big-swara {
+  font-size: clamp(1.4rem, 3.2vmax, 2.1rem);
+  font-weight: 900;
+  color: var(--brass-specular);
+  text-align: center;
+  text-shadow: 0 0 14px rgba(217, 170, 67, 0.6);
+  padding: 2px 0;
+}
+
+.sur-hz-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.6rem;
+  color: #d6be94;
+}
+
+.sur-hz-row strong {
+  font-family: var(--font-mono);
+  color: var(--scope-glow);
+}
+
+.sur-tuning-bar {
+  position: relative;
+  width: 100%;
+  height: 20px;
+  background: linear-gradient(90deg, #5e0814 0%, #163822 42%, #1f5c34 50%, #163822 58%, #5e0814 100%);
+  border: 1px solid var(--brass-mid);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+  overflow: hidden;
+}
+
+.sur-bar-edge {
+  font-size: 0.42rem;
+  font-weight: 800;
+  color: rgba(255, 241, 184, 0.75);
+  z-index: 2;
+}
+
+.sur-center-mark {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: #ffffff;
+  transform: translateX(-50%);
+}
+
+.sur-needle-dot {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 50%;
+  width: 14px;
+  border-radius: 50%;
+  background: var(--brass-gradient);
+  border: 1.5px solid #ffffff;
+  transform: translateX(-50%);
+  box-shadow: 0 0 10px var(--led-green);
+  transition: left 0.06s linear;
+}
+
+.sur-status-msg {
+  font-size: 0.56rem;
+  color: #ead6b3;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.sur-btn-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#sur-pitch-canvas {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: #05120a;
+  border: 1px solid #2b5c3f;
+  border-radius: 6px;
+  margin-top: 4px;
+  display: block;
+}
+
+/* PAGE 3: BHAJAN-KIRTAN DHOLAK, TABLA & MANJIRA RHYTHM PAD */
+.rhythm-pad-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.rhythm-pad-card {
+  background: linear-gradient(180deg, #331708 0%, #190a03 100%);
+  border: 1.5px solid var(--brass-mid);
+  border-radius: 8px;
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  text-align: center;
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.8),
+    inset 0 1px 2px rgba(255, 241, 184, 0.2);
+  transition: transform 0.08s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.rhythm-pad-card .pad-tag {
+  font-size: 0.44rem;
+  font-weight: 900;
+  padding: 1.5px 5px;
+  border-radius: 3px;
+  background: rgba(217, 170, 67, 0.22);
+  color: var(--brass-specular);
+  letter-spacing: 0.4px;
+}
+
+.rhythm-pad-card strong {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  color: var(--brass-specular);
+}
+
+.rhythm-pad-card span {
+  font-size: 0.52rem;
+  color: #cfb78c;
+}
+
+.rhythm-pad-card[aria-pressed="true"],
+.rhythm-pad-card.pad-active {
+  background: linear-gradient(180deg, #5c2c0e 0%, #2e1304 100%);
+  border-color: var(--led-green);
+  box-shadow: 0 0 14px rgba(45, 255, 122, 0.45);
+}
+
+.rhythm-pad-card:active {
+  transform: scale(0.96);
+}
+
+/* PAGE 4: 4-IN-1 INDIAN INSTRUMENT SWITCHER */
+.instrument-cards-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.inst-switch-card {
+  background: linear-gradient(180deg, #2b1306 0%, #140802 100%);
+  border: 1.5px solid rgba(199, 152, 56, 0.45);
+  border-radius: 8px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  text-align: left;
+  gap: 6px;
+  transition: all 0.14s ease;
+}
+
+.inst-switch-card h3 {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  color: var(--brass-specular);
+  line-height: 1.2;
+}
+
+.inst-switch-card p {
+  font-size: 0.58rem;
+  line-height: 1.35;
+  color: #dec8a4;
+}
+
+.inst-switch-card.active,
+.inst-switch-card[aria-pressed="true"] {
+  background: linear-gradient(180deg, #4f240c 0%, #261004 100%);
+  border: 2px solid var(--brass-specular);
+  box-shadow:
+    0 0 16px rgba(217, 170, 67, 0.45),
+    inset 0 0 12px rgba(255, 241, 184, 0.15);
+}
+
+/* PAGE 5: 1-CLICK VIRAL REEL & YOUTUBE SHORTS VIDEO MAKER */
+.reel-maker-layout {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 235px 1fr;
+  gap: 10px;
+}
+
+.reel-preview-box {
+  background: #080301;
+  border: 1.5px solid var(--brass-mid);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+#reel-video-canvas {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 241, 184, 0.35);
+  display: block;
+}
+
+.reel-controls-card {
+  background: rgba(12, 5, 1, 0.78);
+  border: 1px solid rgba(199, 152, 56, 0.45);
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 0;
+}
+
+.reel-controls-card h3 {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  color: var(--brass-specular);
+}
+
+.reel-controls-card p {
+  font-size: 0.62rem;
+  line-height: 1.35;
+  color: #e6d3b3;
+}
+
+.reel-inputs-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.reel-status-text {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  color: var(--led-amber);
+  background: #120702;
+  padding: 5px 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(199, 152, 56, 0.35);
+}
+
+/* ==========================================================================
+   16. BATTERY SAVER MODE & COMPACT MOBILE LANDSCAPE BREAKPOINTS
+   ========================================================================== */
+body.battery-saver *,
+body.battery-saver *::before,
+body.battery-saver *::after {
+  box-shadow: none !important;
+  text-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Hide Maker Text on normal smartphone screens so Top Bar stays <560px total width */
+@media screen and (max-width: 860px), screen and (orientation: portrait) and (max-height: 860px) {
+  .hud-brand .emblem-text {
+    display: none;
+  }
+  .velvet-sound-grill {
+    display: none;
+  }
+}
+
+/* Ultra-Compact Screen Lock (<660px landscape width) so 0.001% never clips */
+@media screen and (max-width: 660px), screen and (orientation: portrait) and (max-height: 660px) {
+  .oscilloscope-frame {
+    display: none;
+  }
+  .saptak-jump-btn.studio-ribbon-cta {
+    display: none;
+  }
+}
+
+@media screen and (max-height: 430px), screen and (orientation: portrait) and (max-width: 430px) {
+  #studio-hud-bar {
+    height: 38px;
+    min-height: 38px;
+    padding: 2px 4px;
+  }
+  .hud-module {
+    height: 32px;
+    padding: 2px 3px;
+  }
+  #cabinet-control-panel {
+    height: 60px;
+    min-height: 60px;
+    padding: 2px 4px;
+  }
+  .brass-stop-knob {
+    width: 34px;
+    height: 34px;
+  }
+  .knob-face {
+    width: 31px;
+    height: 31px;
+  }
+  .brass-stop-knob.small-knob,
+  .brass-stop-knob.small-knob .knob-face {
+    width: 27px;
+    height: 27px;
+  }
+  #expression-ribbon-bar {
+    height: 23px;
+    min-height: 23px;
+  }
+  .teak-baseboard {
+    height: 14px;
+    min-height: 14px;
+  }
+  .game-swara-pads {
+    height: 38px;
+    min-height: 36px;
+  }
+}
+
+/* ==========================================================================
+   17. PAGE 6: 24-PAD DESI DJ LAUNCHPAD & ZERO-CLIP ACADEMY / KEY BADGE FIXES
+   ========================================================================== */
+
+/* Fix 1: 6-Tab Navigation Bar Equal Auto-Fit (No Tab Cut-Off on Any Screen) */
+.studio-page-tabs {
+  padding: 0 4px !important;
+  gap: 2px !important;
+}
+
+.studio-page-tab-btn {
+  flex: 1 1 auto;
+  text-align: center;
+  padding: 5px 6px !important;
+  font-size: clamp(0.5rem, 1.05vmax, 0.62rem) !important;
+}
+
+/* Fix 2: Academy Raga & Alankar Detail Card Zero-Clip Scrollable Fit */
+.academy-content {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden !important;
+}
+
+.academy-tab-panel.active {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+#tab-ragas.active {
+  overflow: hidden !important;
+  display: flex;
+  flex-direction: column;
+}
+
+.tutor-selector-layout {
+  flex: 1;
+  height: 100% !important;
+  min-height: 0 !important;
+  overflow: hidden;
+}
+
+.lesson-detail-card {
+  padding: 6px 10px !important;
+  gap: 4px !important;
+  overflow-y: auto !important;
+  max-height: 100% !important;
+  min-height: 0 !important;
+}
+
+.lesson-desc {
+  font-size: 0.6rem !important;
+  line-height: 1.24 !important;
+}
+
+.raga-grammar-box {
+  padding: 4px 8px !important;
+  gap: 2px !important;
+}
+
+.grammar-row {
+  font-size: 0.58rem !important;
+}
+
+.lesson-action-bar {
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.lesson-action-bar .brass-cta-btn {
+  padding: 6px 10px !important;
+  font-size: 0.58rem !important;
+}
+
+/* Fix 3: MANDRA / MADHYA / TAAR & JOD Badges Placed Below 58% Black-Key Overlap */
+.white-key .saptak-tag {
+  top: 60% !important;
+  font-size: 0.28rem !important;
+  z-index: 6;
+}
+
+.white-key.coupled-active::after {
+  top: 67% !important;
+  z-index: 9;
+}
+
+.black-key.coupled-active::after {
+  top: 4px !important;
+  z-index: 9;
+}
+
+/* PAGE 6: 24-PAD DESI DJ LAUNCHPAD & NASHIK DHOL REMIX STUDIO */
+.dj-top-visualizer-deck {
+  height: 46px;
+  min-height: 42px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 8px;
+  background: linear-gradient(180deg, #07131c 0%, #03090e 100%);
+  border: 1.5px solid var(--brass-mid);
+  border-radius: 7px;
+  box-shadow:
+    inset 0 0 14px rgba(0, 240, 255, 0.18),
+    0 3px 8px rgba(0, 0, 0, 0.85);
+  flex-shrink: 0;
+}
+
+.dj-waveform-box {
+  flex: 1;
+  height: 100%;
+  min-width: 120px;
+  background: radial-gradient(ellipse at center, rgba(0, 225, 255, 0.14) 0%, #02070c 80%);
+  border: 1px solid rgba(0, 238, 255, 0.35);
+  border-radius: 5px;
+  overflow: hidden;
+  position: relative;
+}
+
+#dj-waveform-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.dj-deck-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.dj-tag-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+#dj-voice-tag-input {
+  width: 128px;
+  background: #0d0501;
+  border-color: #ff2ae8;
+  color: #fff1b8;
+  font-weight: 700;
+}
+
+/* 6x4 RGB Neon Launchpad Matrix (24 Pads Fit 100% Without Scrolling) */
+.dj-launchpad-grid {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  padding: 5px;
+  background:
+    radial-gradient(circle at 50% 50%, #1c1008 0%, #0c0603 70%, #060301 100%);
+  border: 1.5px solid var(--brass-mid);
+  border-radius: 8px;
+  box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.95);
+}
+
+.dj-pad {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 3px 4px;
+  border-radius: 7px;
+  background: linear-gradient(180deg, rgba(30, 22, 18, 0.92) 0%, rgba(12, 8, 6, 0.96) 100%);
+  border: 2px solid #ffaa2b;
+  color: #ffffff;
+  text-align: center;
+  transition: transform 0.06s ease, box-shadow 0.1s ease, background 0.1s ease;
+  overflow: hidden;
+}
+
+.dj-pad strong {
+  font-size: clamp(0.5rem, 1.05vmax, 0.66rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+}
+
+.dj-pad small {
+  font-family: var(--font-mono);
+  font-size: clamp(0.38rem, 0.78vmax, 0.46rem);
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  opacity: 0.85;
+}
+
+/* 6 Neon RGB Pad Color Themes (Matching 44f91098.png) */
+.dj-pad.neon-amber {
+  border-color: #ffaa22;
+  box-shadow: 0 0 8px rgba(255, 170, 34, 0.45), inset 0 0 10px rgba(255, 170, 34, 0.22);
+}
+.dj-pad.neon-amber small { color: #ffcc66; }
+
+.dj-pad.neon-red {
+  border-color: #ff3b2f;
+  box-shadow: 0 0 8px rgba(255, 59, 47, 0.45), inset 0 0 10px rgba(255, 59, 47, 0.22);
+}
+.dj-pad.neon-red small { color: #ff8b82; }
+
+.dj-pad.neon-blue {
+  border-color: #1e90ff;
+  box-shadow: 0 0 8px rgba(30, 144, 255, 0.5), inset 0 0 10px rgba(30, 144, 255, 0.24);
+}
+.dj-pad.neon-blue small { color: #82c4ff; }
+
+.dj-pad.neon-cyan {
+  border-color: #00f0ff;
+  box-shadow: 0 0 8px rgba(0, 240, 255, 0.5), inset 0 0 10px rgba(0, 240, 255, 0.24);
+}
+.dj-pad.neon-cyan small { color: #8ff8ff; }
+
+.dj-pad.neon-green {
+  border-color: #1eff69;
+  box-shadow: 0 0 8px rgba(30, 255, 105, 0.48), inset 0 0 10px rgba(30, 255, 105, 0.22);
+}
+.dj-pad.neon-green small { color: #8fffb4; }
+
+.dj-pad.neon-pink {
+  border-color: #ff2ae8;
+  box-shadow: 0 0 8px rgba(255, 42, 232, 0.5), inset 0 0 10px rgba(255, 42, 232, 0.24);
+}
+.dj-pad.neon-pink small { color: #ff94f2; }
+
+/* Active Loop & Live Finger Hit Glow States */
+.dj-pad[aria-pressed="true"],
+.dj-pad.dj-pad-active {
+  transform: scale(0.96);
+  border-color: #ffffff !important;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.32) 0%, rgba(217, 170, 67, 0.45) 100%) !important;
+  box-shadow:
+    0 0 16px #00f0ff,
+    inset 0 0 14px rgba(255, 255, 255, 0.65) !important;
+}
+
+.dj-pad[aria-pressed="true"]::after {
+  content: '● LIVE';
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  font-size: 0.34rem;
+  font-weight: 900;
+  color: #2dff7a;
+}
+/* Fix + CUSTOM SONG button spacing on Page 1 Toolbar */
+#spage-game .spage-toolbar {
+  gap: 3px !important;
+  padding: 3px 5px !important;
+}
+#spage-game .brass-select.compact-select {
+  max-width: 145px;
+  padding: 2px 4px !important;
+  font-size: 0.52rem !important;
+}
+#btn-game-custom-song {
+  padding: 2px 5px !important;
+  font-size: 0.5rem !important;
+  flex-shrink: 0;
+}
